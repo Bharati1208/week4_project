@@ -12,8 +12,10 @@ spec:
       labels:
         app: flask-app
     spec:
+      imagePullSecrets:
+      - name: ecr-secret
       containers:
-      - name: flask-app
-        image: your-repo-uri:latest
+      - name: flask-container
+        image: 691210492006.dkr.ecr.us-east-1.amazonaws.com/flask-app:latest
         ports:
         - containerPort: 5000
